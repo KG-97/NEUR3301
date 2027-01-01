@@ -2,11 +2,11 @@
   {
     "name": "Synapse Exam Lab",
     "subtitle": "Fast marks-first practice",
-    "description": "Exact 2026 timetable numbering, full mechanism briefs for Lectures 1–4, 8–13 and 24–30, 142 mechanism-heavy MCQs, 12 timed long-answer blueprints, due-first retrieval and portable browser-local progress.",
+    "description": "Exact 2026 timetable numbering, full mechanism briefs for Lectures 1–13 and 24–30, 238 mechanism-heavy MCQs, 12 timed long-answer blueprints, due-first retrieval and portable browser-local progress.",
     "url": "app/",
     "status": "Live in this repository",
     "tags": [
-      "142 MCQs",
+      "238 MCQs",
       "L1–4, 8–13, 24–30 briefs",
       "12 answer plans",
       "Weak-item queue",

@@ -6,8 +6,8 @@
   <meta name="description" content="NEUR3301 marks-first practice: official lecture map, targeted MCQs, long-answer planning, retrieval cards and a misconception ledger.">
   <meta name="theme-color" content="#07110f">
   <title>Synapse X · NEUR3301 Exam Lab</title>
-  <link rel="stylesheet" href="styles.css?v=15">
-  <script src="app.js?v=15" defer></script>
+  <link rel="stylesheet" href="styles.css?v=16">
+  <script src="app.js?v=16" defer></script>
 </head>
 <body>
   <a class="skip" href="#workspace">Skip to study tools</a>
@@ -44,7 +44,7 @@
       <article class="box"><b>10%</b><span>Test 1</span><small>Lectures 1–7 · 24 Aug</small><em data-countdown="2026-08-24T10:00:00+08:00"></em></article>
       <article class="box"><b>10%</b><span>Test 2</span><small>Lectures 8–13 · 7 Sep</small><em data-countdown="2026-09-07T10:00:00+08:00"></em></article>
       <article class="box"><b>30%</b><span>Seminar</span><small>Video due 18 Sep · 11:59 pm</small><em data-countdown="2026-09-18T23:59:00+08:00"></em></article>
-      <article class="box"><b>50%</b><span>Final</span><small>4 of 8–10 long answers · 2 hours</small><em>Exam date: check LMS</em></article>
+      <article class="box final"><b>50%</b><span>Final · Tue 2 Feb 2027</span><small>4 of 8–10 long answers · 2 hours</small><em data-countdown="2027-02-02T00:00:00+08:00" data-exam-day="true"></em></article>
     </section>
 
     <nav class="tabs" role="tablist" aria-label="Study tools">
@@ -85,6 +85,17 @@
           <p class="muted">This stops descriptive answers from cosplaying as mechanistic ones.</p>
         </article>
       </div>
+      <div class="panel exam-plan">
+        <p class="eyebrow">Final exam · Tuesday 2 February 2027</p>
+        <h2>Daily review plan and two timed mocks</h2>
+        <p class="muted">A day-by-day spaced plan to 1 February, two 2-hour mock papers, and the audit of every question against the lecture notes. Lectures 14–22 have no notes in this repository, so the plan marks them as a gap to fill from your own slides.</p>
+        <div class="controls left">
+          <a class="button primary" href="../resources/NEUR3301_Final_Exam_Plan_2027.md">Open the daily plan</a>
+          <a class="button" href="../resources/NEUR3301_Final_Mock_Exam_A.md">Mock exam A</a>
+          <a class="button" href="../resources/NEUR3301_Final_Mock_Exam_B.md">Mock exam B</a>
+          <a class="button" href="../resources/audit/NEUR3301_Content_Audit_2027-01.md">Content audit</a>
+        </div>
+      </div>
     </section>
 
     <section id="map" class="view" role="tabpanel" aria-labelledby="tab-map" tabindex="0">
@@ -100,16 +111,23 @@
     <section id="briefs" class="view" role="tabpanel" aria-labelledby="tab-briefs" tabindex="0">
       <div class="panel">
         <div class="section-head">
-          <div><p class="eyebrow">Updated 15 October · Tests 1–2 and final exam</p><h2>Lectures 1–4, 8–13 and 24–30</h2></div>
+          <div><p class="eyebrow">Updated 1 January 2027 · Tests 1–2 and final exam</p><h2>Lectures 1–13 and 24–30</h2></div>
           <p>Mechanism-first briefs with experiments, examiner traps and active recall. Every brief is built from released course material.</p>
         </div>
         <div class="source-boundary" role="note">
           <b>Evidence boundary</b>
-          <span>Lectures 1–4, 8–13 and 24–30 use the released course PDFs; Lectures 1–2 also use available recording transcripts. Lecture 30 uses the 2025 deck, the only one released. Spoken emphasis from Lectures 8–13 and 24–30 is not captured. Interpretive additions are labelled by mechanism and kept subordinate to the lecturer's emphasis.</span>
+          <span>Lectures 1–4, 8–13 and 24–30 use the released course PDFs; Lectures 1–2 also use available recording transcripts. Lecture 30 uses the 2025 deck, the only one released. Spoken emphasis from Lectures 8–13 and 24–30 is not captured. Interpretive additions are labelled by mechanism and kept subordinate to the lecturer's emphasis. The Lecture 5–7 briefs were built in January 2027 from the repository notes only (Lecture 5 from the released deck, Lectures 6–7 from recording transcripts) and tag each line with its note section. Lectures 14–22 have no notes in this repository, so they have no briefs.</span>
         </div>
         <div class="source-boundary" role="note">
           <b>20 July orientation rule</b>
           <span>Slides are the map, not the whole territory. Build answers from a causal mechanism, a clear example, an experiment or intervention prediction, and a limitation; verify assessment logistics against the handbook and LMS.</span>
+        </div>
+        <div class="brief-tools">
+          <nav id="brief-index" class="brief-index" aria-label="Jump to a lecture brief"></nav>
+          <div class="brief-toggle">
+            <button id="briefs-expand" class="button" type="button">Expand all</button>
+            <button id="briefs-collapse" class="button" type="button">Collapse all</button>
+          </div>
         </div>
         <div id="lecture-brief-list" class="brief-list"></div>
       </div>
@@ -126,6 +144,9 @@
               <option value="Lecture 2">Lecture 2 · Growth and trophic factors</option>
               <option value="Lecture 3">Lecture 3 · Axon outgrowth and maps</option>
               <option value="Lecture 4">Lecture 4 · Regressive events and cell death</option>
+              <option value="Lecture 5">Lecture 5 · Cell lineage</option>
+              <option value="Lecture 6">Lecture 6 · Adult neurogenesis and stem cells</option>
+              <option value="Lecture 7">Lecture 7 · Glia II</option>
               <option value="Lecture 8">Lecture 8 · Membrane mechanisms</option>
               <option value="Lecture 9">Lecture 9 · Quantal transmission</option>
               <option value="Lecture 10">Lecture 10 · Neurotransmitter release</option>
@@ -203,13 +224,14 @@
     <section id="cards" class="view" role="tabpanel" aria-labelledby="tab-cards" tabindex="0">
       <div class="panel">
         <div class="section-head">
-          <div><p class="eyebrow">Spaced retrieval · 66 cards</p><h2>Due-first active recall</h2></div>
+          <div><p class="eyebrow">Spaced retrieval · <span id="card-total">66</span> cards</p><h2>Due-first active recall</h2></div>
           <p>Answer aloud before revealing, then grade the retrieval. Reviews return sooner when effort or accuracy is weak.</p>
         </div>
         <button id="flashcard" class="flashcard" type="button" aria-live="polite">
           <span class="eyebrow" id="card-side">Question</span>
           <strong id="card-front"></strong>
           <span id="card-back" class="muted" hidden></span>
+          <small id="card-source" class="item-source" hidden></small>
         </button>
         <div class="controls card-controls">
           <button id="previous-card" class="button" type="button">Previous</button>

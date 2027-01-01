@@ -15,7 +15,8 @@ The GitHub tools are static and require no account, backend, Firebase project or
 ## What is included
 
 - exact 2026 assessment dates, weights and lecture numbering;
-- a maintainable Exam Lab with 142 mechanism-heavy MCQs, full mechanism briefs for Lectures 1–4, 8–13 and 24–30, 12 integrated long-answer prompts covering every taught lecture, 30-minute answer timing, persistent answer plans, 66 due-first spaced-retrieval cards and a resolvable error ledger;
+- a maintainable Exam Lab with 238 mechanism-heavy MCQs (at least 10 for every lecture that has notes), full mechanism briefs for Lectures 1–13 and 24–30, 12 integrated long-answer prompts covering every taught lecture, 30-minute answer timing, persistent answer plans, 106 due-first spaced-retrieval cards and a resolvable error ledger;
+- a day-by-day final-exam plan to Tuesday 2 February 2027, two 2-hour mock papers with cited marking guides, and an audit of every pre-existing question against the lecture notes (`docs/resources/audit/`);
 - a deeper recovered Study Lab with 29 taught topics, 176 keywords, 88 concepts and 92 experiment prompts;
 - fixed browser-local progress plus JSON import/export/reset;
 - an evidence-hardened 12-slide MDMA seminar studio and exact 15:00 rehearsal timer;
@@ -39,6 +40,8 @@ The GitHub tools are static and require no account, backend, Firebase project or
 │   └── apps.json
 ├── scripts/check-site.mjs      # Deep static/course-fact validator
 ├── tests/validate.mjs          # Required-file smoke tests
+├── tests/behaviour.mjs         # Exam Lab behaviour tests (keyboard, timer, briefs, countdown)
+├── tests/content.mjs           # Citation, coverage, plan, audit and answer-length checks against the lecture notes
 └── .github/workflows/
     ├── pages.yml
     └── quality.yml
@@ -48,6 +51,8 @@ The GitHub tools are static and require no account, backend, Firebase project or
 
 ```bash
 node tests/validate.mjs
+node tests/behaviour.mjs
+node tests/content.mjs
 node scripts/check-site.mjs
 python -m http.server 8000 --directory docs
 ```
