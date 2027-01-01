@@ -19,6 +19,12 @@ const required = [
   'docs/resources/lectures/L03_Axon_Outgrowth_Target_Recognition_Maps.md',
   'docs/resources/lectures/L04_Regressive_Events_and_Cell_Death.md',
   'docs/resources/NEUR3301_Test1_Mock_Paper.md',
+  'docs/resources/NEUR3301_Final_Exam_Plan_2027.md',
+  'docs/resources/NEUR3301_Final_Mock_Exam_A.md',
+  'docs/resources/NEUR3301_Final_Mock_Exam_B.md',
+  'docs/resources/NEUR3301_Final_Mock_Marking_Guides.md',
+  'docs/resources/audit/NEUR3301_Content_Audit_2027-01.md',
+  'docs/resources/audit/NEUR3301_Content_Audit_2027-01.tsv',
   'docs/resources/NEUR3301_Test1_Mock_Answers.md',
   'docs/resources/lectures/L05_Cell_Lineage.md',
   'docs/resources/lectures/L06_Adult_Neurogenesis_Stem_Cells.md',
@@ -141,7 +147,7 @@ if (!lecture4Brief.includes('Timetable attribution — unconfirmed') || lecture4
 const examLab = readFileSync('docs/app/index.html', 'utf8');
 const examLabScript = readFileSync('docs/app/app.js', 'utf8');
 const examLabStyles = readFileSync('docs/app/styles.css', 'utf8');
-if (!examLab.includes('styles.css?v=15') || !examLab.includes('app.js?v=15')) {
+if (!examLab.includes('styles.css?v=16') || !examLab.includes('app.js?v=16')) {
   throw new Error('Exam Lab HTML and assets must share a cache-busting deployment version');
 }
 const serviceWorker = readFileSync('docs/sw.js', 'utf8');
@@ -217,8 +223,8 @@ if (!examLab.includes('4 of 8–10 long answers') || !examLab.includes('2026-08-
   throw new Error('Exam Lab official assessment facts regressed');
 }
 const questionRows = [...examLabScript.matchAll(/id: '([^']+)', lecture: (\d+), block: '([^']+)'/g)];
-if (questionRows.length !== 142 || new Set(questionRows.map(match => match[1])).size !== questionRows.length) {
-  throw new Error(`Exam Lab must contain 142 uniquely identified questions; found ${questionRows.length}`);
+if (questionRows.length !== 238 || new Set(questionRows.map(match => match[1])).size !== questionRows.length) {
+  throw new Error(`Exam Lab must contain 238 uniquely identified questions; found ${questionRows.length}`);
 }
 for (const [from, to, block] of [[1, 7, 'Test 1'], [8, 13, 'Test 2']]) {
   for (let lecture = from; lecture <= to; lecture += 1) {
@@ -239,8 +245,8 @@ try {
 } catch (error) {
   throw new Error(`Questions array is not valid literal data: ${error.message}`);
 }
-if (!Array.isArray(parsedQuestions) || parsedQuestions.length !== 142) {
-  throw new Error(`Expected 142 parsable question objects; found ${Array.isArray(parsedQuestions) ? parsedQuestions.length : 'a non-array'}`);
+if (!Array.isArray(parsedQuestions) || parsedQuestions.length !== 238) {
+  throw new Error(`Expected 238 parsable question objects; found ${Array.isArray(parsedQuestions) ? parsedQuestions.length : 'a non-array'}`);
 }
 // The bank shipped with 62 of 92 answers on B and only 4 on C or D combined, so a
 // letter-only guesser scored 67%. That trains a slot habit instead of the content.
@@ -294,13 +300,13 @@ const cardsStart = examLabScript.indexOf('[', cardsOpen);
 const cardsEnd = examLabScript.indexOf('\n];', cardsOpen);
 if (cardsOpen === -1 || cardsEnd === -1) throw new Error('Could not locate the flashcard array in app.js');
 const parsedCards = Function(`"use strict"; return (${examLabScript.slice(cardsStart, cardsEnd + 2)});`)();
-if (!Array.isArray(parsedCards) || parsedCards.length !== 66) {
-  throw new Error(`Expected 66 mechanism cards; found ${Array.isArray(parsedCards) ? parsedCards.length : 'a non-array'}`);
+if (!Array.isArray(parsedCards) || parsedCards.length !== 106) {
+  throw new Error(`Expected 106 mechanism cards; found ${Array.isArray(parsedCards) ? parsedCards.length : 'a non-array'}`);
 }
 const cardFronts = new Set();
 for (const [index, card] of parsedCards.entries()) {
-  if (!Array.isArray(card) || card.length !== 2 || card.some(side => typeof side !== 'string' || !side.trim())) {
-    throw new Error(`Flashcard ${index + 1} must contain a non-empty front and back`);
+  if (!Array.isArray(card) || card.length < 2 || card.length > 3 || card.some(side => typeof side !== 'string' || !side.trim())) {
+    throw new Error(`Flashcard ${index + 1} must contain a non-empty front and back, with an optional lecture-note source`);
   }
   const frontKey = card[0].trim().toLowerCase();
   if (cardFronts.has(frontKey)) throw new Error(`Duplicate flashcard front detected: ${card[0]}`);
@@ -349,7 +355,7 @@ for (const control of ['data-view="answers"', 'id="answer-draft"', 'id="answer-t
 for (const control of ['data-view="briefs"', 'id="lecture-brief-list"', 'Evidence boundary']) {
   if (!examLab.includes(control)) throw new Error(`Lecture brief control missing from Exam Lab: ${control}`);
 }
-for (const filter of [1, 2, 3, 4, 8, 9, 10, 11, 12, 13, 24, 25, 26, 27, 28, 29, 30].map(id => `value="Lecture ${id}"`)) {
+for (const filter of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 24, 25, 26, 27, 28, 29, 30].map(id => `value="Lecture ${id}"`)) {
   if (!examLab.includes(filter)) throw new Error(`Lecture-specific MCQ filter missing: ${filter}`);
 }
 if (!examLabScript.includes("filter.startsWith('Lecture ')") || !examLabScript.includes('`Lecture ${brief.id}`')) {
@@ -394,14 +400,16 @@ const briefsStart = examLabScript.indexOf('[', briefsOpen);
 const briefsEnd = examLabScript.indexOf('\n];', briefsOpen);
 if (briefsOpen === -1 || briefsEnd === -1) throw new Error('Could not locate the lecture brief array in app.js');
 const parsedBriefs = Function(`"use strict"; return (${examLabScript.slice(briefsStart, briefsEnd + 2)});`)();
-if (!Array.isArray(parsedBriefs) || parsedBriefs.map(brief => brief.id).join(',') !== '1,2,3,4,8,9,10,11,12,13,24,25,26,27,28,29,30') {
-  throw new Error('Lecture briefs must cover exactly official Lectures 1-4, 8-13 and 24-30');
+if (!Array.isArray(parsedBriefs) || parsedBriefs.map(brief => brief.id).join(',') !== '1,2,3,4,5,6,7,8,9,10,11,12,13,24,25,26,27,28,29,30') {
+  throw new Error('Lecture briefs must cover exactly the lectures that have notes: 1-13 and 24-30');
 }
 for (const brief of parsedBriefs) {
   for (const field of ['title', 'date', 'lecturer', 'scope', 'download']) {
     if (typeof brief[field] !== 'string' || !brief[field].trim()) throw new Error(`Lecture ${brief.id} brief has an empty ${field}`);
   }
   for (const [field, minimum] of [['outcomes', 4], ['chains', 3], ['distinctions', 5], ['experiments', 2], ['traps', 4], ['recall', 4], ['references', 3]]) {
+    // Lectures 5-7 are written from the lecture note alone, so the note may be their only reference.
+    if (field === 'references' && [5, 6, 7].includes(brief.id) && Array.isArray(brief[field]) && brief[field].length >= 1) continue;
     if (!Array.isArray(brief[field]) || brief[field].length < minimum) {
       throw new Error(`Lecture ${brief.id} brief needs at least ${minimum} ${field}`);
     }
@@ -662,7 +670,7 @@ if (deepBundle.includes('Did you forget to add the page to the router?') ||
 const deepLabHtml = readFileSync('docs/study-lab/index.html', 'utf8');
 const deepEnhancements = readFileSync('docs/study-lab/assets/synapse-enhance.js', 'utf8');
 for (const invariant of [
-  'synapse-enhance.js?v=6',
+  'synapse-enhance.js?v=7',
   'localStorage.getItem("synapse-neur3301-theme")',
   'min-height:44px',
   'max-height:min(70vh,520px)',
@@ -690,7 +698,7 @@ for (const invariant of [
 if (!deepEnhancements.includes('parentText.match(/(100|[0-9]{1,2})%/)')) {
   throw new Error('Study Lab progress parser must support React text with no space before the percentage');
 }
-if (!serviceWorker.includes("'./study-lab/assets/synapse-enhance.js?v=6'")) {
+if (!serviceWorker.includes("'./study-lab/assets/synapse-enhance.js?v=7'")) {
   throw new Error('Study Lab enhancement version must match its service-worker precache entry');
 }
 

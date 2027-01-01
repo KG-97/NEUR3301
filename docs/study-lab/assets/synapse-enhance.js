@@ -379,8 +379,14 @@
         max-width:90vw; text-align:center;
       }
       #synapse-toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+      /* The closed panel is only its pill. The container must not swallow taps
+         on the page beneath it, and on phones it must not span the full width. */
+      #${PANEL_ID}{ pointer-events:none; }
+      #${PANEL_ID} .se-card, #${PANEL_ID} .se-toggle{ pointer-events:auto; }
       @media (max-width:640px){
-        #${PANEL_ID}{ right:8px; left:8px; bottom:8px; max-width:none; }
+        #${PANEL_ID}{ right:8px; bottom:8px; }
+        #${PANEL_ID}.open{ left:8px; max-width:none; }
+        body{ padding-bottom:68px; }
       }
     `;
     document.head.appendChild(style);
