@@ -24,6 +24,8 @@ jobs:
       - name: Check static site and course facts
         run: |
                 node tests/validate.mjs
+                node tests/behaviour.mjs
+                node tests/content.mjs
                 node scripts/check-site.mjs
       - name: Bundle size guard (Study Lab assets)
         env:
